@@ -1,4 +1,4 @@
-"""Trend Formation and Total Death tracker (§38-43)."""
+"""Trend Formation and Total Death tracker"""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from ..config import LifecycleConfig
 
 
 class LifecycleTracker:
-    """Checks Total Death strictly after Formation and logs temporary lulls."""
+    # Checks Total Death strictly after Formation and logs temporary lulls
 
     def __init__(self, cfg: LifecycleConfig, n_agents: int) -> None:
         self.cfg = cfg
@@ -49,7 +49,6 @@ class LifecycleTracker:
                 self._candidate_death_tick = tick
         else:
             if self._candidate_death_tick is not None:
-                # Market reactivated (e.g. after a new wave or shock): record as temporary lull.
                 self.lull_ticks.append(self._candidate_death_tick)
                 self._candidate_death_tick = None
             self._quiet_streak = 0

@@ -1,4 +1,4 @@
-"""Typed configuration dataclasses with agreed pilot baseline defaults."""
+"""Typed configuration and baseline defaults for the simulation"""
 
 from __future__ import annotations
 
@@ -62,8 +62,7 @@ class ShockConfig:
 class SupplyConfig:
     s_ref: int = 250
     s_init: int = 250
-    # Mapping of tick -> primary units released at step 1 (opening tick).
-    # Empty dict represents a pure one-shot drop (all s_init released at t=0).
+    # An empty schedule releases all s_init units at tick 0.
     restock_schedule: tuple[tuple[int, int], ...] = ()
     primary_cap: int | None = None
 
@@ -74,7 +73,7 @@ class SupplyConfig:
         wave_ticks: tuple[int, ...] = (0, 12, 16, 20, 24),
         s_ref: int = 250,
     ) -> SupplyConfig:
-        """Split total_supply across wave_ticks, keeping total supply and s_ref fixed."""
+        # Split total_supply across wave_ticks, keeping total supply and s_ref fixed
         if not wave_ticks or wave_ticks[0] != 0:
             raise ValueError("wave_ticks must be non-empty and start at tick 0.")
         n_waves = len(wave_ticks)
@@ -100,6 +99,8 @@ class PricingConfig:
 @dataclass(frozen=True, slots=True)
 class UtilityConfig:
     w_intrinsic: float = 1.00
+    # Experiment H uses this override to equalize intrinsic weights from t_e.
+    w_intrinsic_post: float | None = None
     w_social: float = 0.80
     w_event: float = 0.60
     w_scarcity: float = 0.60

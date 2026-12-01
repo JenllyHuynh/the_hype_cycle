@@ -1,4 +1,4 @@
-"""Watts-Strogatz small-world network and variable-degree local exposure (§9, §10)."""
+"""Watts-Strogatz small-world network and variable-degree local exposure"""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from ..rng import BlockRNG
 
 
 def build_small_world(n_agents: int, cfg: NetworkConfig, rng: BlockRNG) -> list[tuple[int, ...]]:
-    """Return undirected adjacency list; uses NetworkX when installed, else exact fallback."""
+    # Build Watts-Strogatz adjacency with a Python fallback that preserves mean degree
     if n_agents <= 1 or cfg.k_neighbors <= 0:
         return [() for _ in range(n_agents)]
 
@@ -26,7 +26,6 @@ def build_small_world(n_agents: int, cfg: NetworkConfig, rng: BlockRNG) -> list[
         graph = nx.watts_strogatz_graph(n=n_agents, k=k, p=cfg.rewire_prob, seed=nx_seed)
         return [tuple(sorted(graph.neighbors(i))) for i in range(n_agents)]
     except ModuleNotFoundError:
-        # Pure-Python Watts-Strogatz fallback preserving exact mean degree k.
         adj: list[set[int]] = [set() for _ in range(n_agents)]
         half_k = k // 2
         for u in range(n_agents):
@@ -57,7 +56,7 @@ def compute_local_exposure(
     active_flags: list[bool],
     neighbors: list[tuple[int, ...]],
 ) -> list[float]:
-    """Compute L_{i,t} dividing by each agent's actual degree |N(i)| (§10)."""
+    # Return each agent's active-neighbor share using its actual degree
     local_exposure: list[float] = []
     for nbrs in neighbors:
         deg = len(nbrs)

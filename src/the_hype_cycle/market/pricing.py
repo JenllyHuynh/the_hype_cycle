@@ -1,4 +1,4 @@
-"""Pricing, scarcity, forecast, ROI, and hold-gain equations (§16, §18.4, §28, §33-35)."""
+"""Pricing, scarcity, forecast, ROI, and hold-gain equations"""
 
 from __future__ import annotations
 

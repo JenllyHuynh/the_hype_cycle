@@ -1,4 +1,4 @@
-"""Scenario builders cho 4 cụm thí nghiệm của paper (§50-58)."""
+"""Build scenarios for the four experiment clusters"""
 
 from __future__ import annotations
 
@@ -6,15 +6,13 @@ from dataclasses import replace
 
 from ..config import SimulationConfig, SupplyConfig
 
-# Cụm 1 dùng kho đủ lớn để adoption không bị chặn bởi trần cung. Với kho 250-500 trên 1.000 agent,
-# ô C và D cùng chạm trần nên contrast tương tác bị méo (xem §53, §74).
-CLUSTER1_SUPPLY = 700
+CLUSTER1_SUPPLY = 700  # Avoid a supply ceiling that biases the interaction contrast.
 
 
 def cluster1_social_x_celebrity(
     block_seed: int = 0, supply_total: int = CLUSTER1_SUPPLY
 ) -> dict[str, SimulationConfig]:
-    """Thiết kế 2x2 A-D: Media (OFF/ON) x Celebrity Shock (OFF/ON)."""
+    # Cross media exposure with celebrity shock in a 2x2 design
     base = SimulationConfig(
         block_seed=block_seed,
         supply=SupplyConfig(s_ref=supply_total, s_init=supply_total),
@@ -36,11 +34,8 @@ def cluster2_scarcity_x_reseller(
     wave_ticks: tuple[int, ...] = (0, 12, 16, 20, 24),
     w_spec: float = 30.0,
 ) -> dict[str, SimulationConfig]:
-    """Thiết kế 2x2 E-F: Supply (normal=250, low=75) x Resellers (OFF/ON).
-
-    Mặc định dùng multi-wave: nếu mở bán một lần, kho hết trước khi đà giá tăng nên đầu cơ gần như
-    không thể khớp lệnh. w_spec=30 để có đủ giao dịch đầu cơ cho thống kê (w_spec=12 chỉ ra ~10 lệnh/run).
-    """
+    # Cross primary supply levels with reseller participation
+    # Waves keep stock available when ROI clears the threshold, and w_spec=30 supports speculation.
     sim0 = SimulationConfig()
     base = SimulationConfig(
         block_seed=block_seed,
@@ -74,7 +69,7 @@ def cluster3_hype_vs_quality(
     q_low: float = 0.20,
     q_high: float = 0.90,
 ) -> dict[str, SimulationConfig]:
-    """Thiết kế 2x2 G: q_ret (thấp/cao) x q_value (thấp/cao), cùng P_0 = 75."""
+    # Cross retention and fair-value quality at a shared initial price
     sim0 = SimulationConfig()
     base = SimulationConfig(
         block_seed=block_seed,
@@ -98,18 +93,14 @@ def cluster3_hype_vs_quality(
 
 def cluster4_same_adoption(
     block_seed: int = 0,
-    w_i_preference: float = 1.40,
-    w_i_shock: float = 0.80,
+    w_i_preference: float = 1.60,
+    w_i_shock: float = 1.00,
     c0_preference: float = 0.30,
-    c0_shock: float = 0.85,
+    c0_shock: float = 0.75,
     supply_total: int = CLUSTER1_SUPPLY,
+    w_i_post_common: float | None = None,
 ) -> dict[str, SimulationConfig]:
-    """Experiment H (§57): hai profile cần được ghép adoption tại t_e bằng pilot sweep.
-
-    Cả hai profile cùng I_i, quality, market, thời điểm shock. Chúng chỉ khác w_I và C_0.
-    Từ t_e, C_t = 0 theo §13 và mỗi profile giữ w_I của mình. Mặc định c0_shock=0.85 được ghép bằng pilot (seed 100-103, chênh adoption tại t_e < 0.2 điểm %) và chỉ là điểm xuất phát
-    cho pilot; dùng ``analysis.sensitivity.match_h_profiles`` để chọn C_0 thỏa dung sai ghép.
-    """
+    # Build Experiment H profiles for matching adoption at t_e
     sim0 = SimulationConfig()
     base = SimulationConfig(
         block_seed=block_seed,
@@ -118,11 +109,25 @@ def cluster4_same_adoption(
     )
     return {
         "H_preference": base.with_updates(
-            utility=replace(base.utility, w_intrinsic=w_i_preference),
+            utility=replace(base.utility, w_intrinsic=w_i_preference, w_intrinsic_post=w_i_post_common),
             shock=replace(base.shock, enabled=True, strength=c0_preference),
         ),
         "H_shock": base.with_updates(
-            utility=replace(base.utility, w_intrinsic=w_i_shock),
+            utility=replace(base.utility, w_intrinsic=w_i_shock, w_intrinsic_post=w_i_post_common),
             shock=replace(base.shock, enabled=True, strength=c0_shock),
         ),
     }
+
+
+H_LOCKED_KEYS = ("w_i_preference", "c0_preference", "w_i_shock", "c0_shock", "w_i_common")
+
+
+def cluster4_locked_branches(block_seed: int, locked: dict[str, float]) -> dict[str, SimulationConfig]:
+    # Build locked H profiles with their own or a shared intrinsic weight from t_e
+    # Equalizing weights isolates the effect of state accumulated before t_e.
+    kw = {k: locked[k] for k in ("w_i_preference", "c0_preference", "w_i_shock", "c0_shock")}
+    cells = dict(cluster4_same_adoption(block_seed, **kw))
+    eq = cluster4_same_adoption(block_seed, w_i_post_common=locked["w_i_common"], **kw)
+    cells["H_preference_eqw"] = eq["H_preference"]
+    cells["H_shock_eqw"] = eq["H_shock"]
+    return cells

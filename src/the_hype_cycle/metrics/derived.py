@@ -1,4 +1,4 @@
-"""Chỉ số dẫn xuất từ một RunResult (§48-49). Mẫu số 0 trả về None (N/A)."""
+"""Derive run metrics and return None for ratios with nonpositive denominators"""
 
 from __future__ import annotations
 
@@ -8,12 +8,15 @@ from ..config import SimulationConfig
 from .collector import RunResult
 
 
+MIN_ELIGIBLE_FOR_BREAKPOINT = 10
+
+
 def _ratio(num: float, den: float) -> float | None:
     return num / den if den > 0 else None
 
 
 def external_share(u_private: float, u_social: float, u_event: float, u_scarcity: float) -> float | None:
-    """§25: U_ext / (U_private + U_ext); None khi mẫu số không dương."""
+    # Return the external utility share when total utility is positive
     u_ext = u_social + u_event + u_scarcity
     den = u_private + u_ext
     return u_ext / den if den > 0 else None
@@ -34,23 +37,27 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
     lc = cfg.lifecycle
     out: dict[str, float | int | bool | None] = {"block_seed": result.block_seed}
 
-    # --- adoption và active ---
     out["cumulative_adoption_end"] = ticks[-1].cumulative_adopters / n
-    out["cumulative_adoption_te"] = ticks[t_e].cumulative_adopters / n if t_e < len(ticks) else None
+    # Opening t_e metrics use the close of t_e - 1, before any trades at t_e.
+    if t_e == 0:
+        out["cumulative_adoption_te"] = 0.0
+    elif t_e <= len(ticks):
+        out["cumulative_adoption_te"] = ticks[t_e - 1].cumulative_adopters / n
+    else:
+        out["cumulative_adoption_te"] = None
     active_share = [t.active_close / n for t in ticks]
     peak_active = max(active_share)
     out["peak_active_share"] = peak_active
     t_peak = active_share.index(peak_active)
     out["t_peak_active"] = t_peak
 
-    # --- vòng đời (§38-43, §48) ---
     out["formed"] = result.formation_tick is not None
     out["formation_tick"] = result.formation_tick
     out["death_tick"] = result.death_tick
     out["right_censored"] = result.formation_tick is not None and result.death_tick is None
     if result.formation_tick is not None:
         post = active_share[result.formation_tick :]
-        out["time_to_peak"] = post.index(max(post))  # đỉnh tính từ formation, không âm
+        out["time_to_peak"] = post.index(max(post))
     else:
         out["time_to_peak"] = None
     out["trend_lifetime"] = (
@@ -59,7 +66,6 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
         else None
     )
 
-    # --- post-shock (§48) ---
     k_window = lc.post_shock_auc_window
     if t_e + k_window <= len(ticks):
         out["post_shock_active_auc"] = sum(t.active_open for t in ticks[t_e : t_e + k_window]) / n
@@ -72,7 +78,6 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
             out[f"retention_lag_{lag}"] = None
     out["cohort_te_size"] = result.cohort_size
 
-    # --- giao dịch, FOMO, đầu cơ ---
     trades = result.trades
     n_tr = len(trades)
     out["trades_total"] = n_tr
@@ -95,11 +100,61 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
     resale_pnl = [t.realized_pnl for t in trades if t.realized_pnl is not None]
     out["resale_pnl_mean"] = sum(resale_pnl) / len(resale_pnl) if resale_pnl else None
 
-    # --- giá ---
     fv = ticks[0].fair_value
     prices = [t.price_open for t in ticks]
     out["peak_price"] = max(prices)
     out["peak_price_premium"] = max(prices) / fv - 1.0
     out["price_drawdown"] = max_drawdown(prices)
     out["unfilled_bids_total"] = sum(t.unfilled_bids for t in ticks)
+
+    ms = result.milestones
+    chain = [
+        ("stockout", ms.t_stockout_primary),
+        ("roi_pass", ms.t_first_roi_pass),
+        ("spec_fill", ms.t_first_spec_fill),
+        ("resale_fill", ms.t_first_resale_fill),
+    ]
+    for name, tick_value in chain:
+        out[f"t_{name}"] = tick_value
+    out["first_unreached_milestone"] = next((name for name, v in chain if v is None), None)
+    out["secondary_trades_total"] = sum(t.trades_secondary for t in ticks)
+    out["spec_trades_total"] = sum(t.trades_spec for t in ticks)
+    out["listings_total"] = sum(t.new_listings for t in ticks)
+    out["peak_spec_held"] = max(t.spec_held_close for t in ticks)
+
+    cash_blk = sum(t.blocked_cash for t in ticks)
+    cost_blk = sum(t.blocked_price_cost for t in ticks)
+    eligible = sum(t.demand_total + t.blocked_cash + t.blocked_price_cost for t in ticks)
+    out["blocked_cash_total"] = cash_blk
+    out["blocked_price_cost_total"] = cost_blk
+    out["blocked_cash_share"] = _ratio(cash_blk, eligible)
+    out["blocked_price_cost_share"] = _ratio(cost_blk, eligible)
+    out["eligible_ex_price_total"] = eligible
+    out["t_first_cash_block"] = next((t.tick for t in ticks if t.blocked_cash > 0), None)
+    out["t_first_price_cost_block"] = next((t.tick for t in ticks if t.blocked_price_cost > 0), None)
+    brk = next(
+        (
+            t
+            for t in ticks
+            if (t.demand_total + t.blocked_cash + t.blocked_price_cost) >= MIN_ELIGIBLE_FOR_BREAKPOINT
+            and t.blocked_cash >= 0.5 * (t.demand_total + t.blocked_cash + t.blocked_price_cost)
+        ),
+        None,
+    )
+    out["t_cash_breakpoint"] = brk.tick if brk else None
+    out["price_at_cash_breakpoint"] = brk.price_open if brk else None
+
+    # Report cash-blocking rates even when no tick reaches the breakpoint.
+    measurable = [
+        (t, t.blocked_cash / (t.demand_total + t.blocked_cash + t.blocked_price_cost))
+        for t in ticks
+        if (t.demand_total + t.blocked_cash + t.blocked_price_cost) >= MIN_ELIGIBLE_FOR_BREAKPOINT
+    ]
+    first10 = next(((t, sh) for t, sh in measurable if sh >= 0.10), None)
+    out["t_cash_block_10pct"] = first10[0].tick if first10 else None
+    out["price_at_cash_block_10pct"] = first10[0].price_open if first10 else None
+    peak = max(measurable, key=lambda x: x[1]) if measurable else None
+    out["peak_cash_block_share"] = peak[1] if peak else None
+    out["t_peak_cash_block"] = peak[0].tick if peak else None
+    out["price_at_peak_cash_block"] = peak[0].price_open if peak else None
     return out

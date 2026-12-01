@@ -1,4 +1,4 @@
-"""Celebrity shock decay and social exposure calculation (§10, §13)."""
+"""Celebrity shock decay and social exposure calculation"""
 
 from __future__ import annotations
 

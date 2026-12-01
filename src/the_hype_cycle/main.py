@@ -1,7 +1,4 @@
-"""CLI: chạy một cụm thí nghiệm trên nhiều seed block, lưu CSV và biểu đồ.
-
-Ví dụ: python -m the_hype_cycle.main --cluster 1 --seeds 8 --out outputs
-"""
+"""Run experiment clusters across seed blocks and save CSVs and plots"""
 
 from __future__ import annotations
 
@@ -48,16 +45,39 @@ def run_cluster(cluster: int, seeds: list[int], out: Path) -> pd.DataFrame:
     plot_retention({k: v[0] for k, v in first.items()}, str(out / f"c{cluster}_retention.png"))
 
     summary = df.drop(columns=["block_seed"]).groupby("cell").median(numeric_only=True)
+    ms_cols = ["t_stockout", "t_roi_pass", "t_spec_fill", "t_resale_fill", "t_cash_breakpoint"]
+    reach = df.groupby("cell")[ms_cols].agg(lambda x: float(x.notna().mean()))
+    summary = summary.join(reach.add_prefix("reach_"))
     summary.to_csv(out / f"cluster{cluster}_median_summary.csv")
     return df
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="The Hype Cycle ABM")
-    ap.add_argument("--cluster", type=int, choices=[1, 2, 3, 4], required=True)
+    ap.add_argument("--cluster", type=int, choices=[1, 2, 3, 4])
+    ap.add_argument("--pilot", choices=["cluster2", "h"], help="pilot 15 seed block (seed pilot 100-114, đánh giá 200-214)")
     ap.add_argument("--seeds", type=int, default=5, help="số seed block (0..n-1)")
     ap.add_argument("--out", type=Path, default=Path("outputs"))
     args = ap.parse_args()
+
+    if args.pilot:
+        from . import pilot
+
+        args.out.mkdir(parents=True, exist_ok=True)
+        pd.set_option("display.width", 250, "display.max_columns", 40)
+        if args.pilot == "cluster2":
+            df = pilot.pilot_cluster2()
+            df.to_csv(args.out / "pilot_cluster2_runs.csv", index=False)
+            summ = pilot.summarize_cluster2(df)
+            summ.to_csv(args.out / "pilot_cluster2_summary.csv", index=False)
+            print(summ.to_string(index=False))
+        else:
+            grid, locked, _, contrast = pilot.run_h_pipeline(args.out)
+            print("Locked pair:", locked)
+            print(contrast.to_string(index=False))
+        return
+    if args.cluster is None:
+        ap.error("cần --cluster hoặc --pilot")
 
     df = run_cluster(args.cluster, list(range(args.seeds)), args.out)
     pd.set_option("display.width", 200)

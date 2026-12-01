@@ -1,4 +1,4 @@
-"""Market ledger, 4-state unit conservation, secondary FIFO matching, and settlement (§17, §46)."""
+"""Market ledger, 4-state unit conservation, secondary FIFO matching, and settlement"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from .pricing import demand_pressure, fair_value, scarcity, update_price
 
 
 class Market:
-    """Single-quote market with primary inventory and secondary FIFO listings."""
+    # Single-quote market with primary inventory and secondary FIFO listings
 
     def __init__(self, supply_cfg: SupplyConfig, pricing_cfg: PricingConfig) -> None:
         self.supply_cfg = supply_cfg
@@ -65,9 +65,9 @@ class Market:
         return scarcity(self.listed_units, self.supply_cfg.s_ref)
 
     def add_listing(self, lot: InventoryLot, tick: int) -> None:
-        """Move a speculative lot to secondary listings (no-cancel in MVP, §17)."""
+        # List a speculative lot for resale
         lot.listed_tick = tick
-        self.secondary_listings.append(lot)
+        self.secondary_listings.append(lot)  # Listings stay open until filled.
         self.secondary_listings.sort(key=lambda item: (item.listed_tick or 0, item.unit_id))
 
     def match_and_settle(
@@ -77,7 +77,7 @@ class Market:
         agents: list[AgentState],
         rng: BlockRNG,
     ) -> list[TradeRecord]:
-        """Shuffle bids reproducibly; fill secondary-first (FIFO), then primary (§46)."""
+        # Fill shuffled bids from secondary FIFO listings before primary stock
         if not bids or self.listed_units == 0:
             return []
 

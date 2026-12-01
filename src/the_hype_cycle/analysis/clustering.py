@@ -1,4 +1,4 @@
-"""K-Means khám phá trên đặc trưng trước t_e (§64). Cụm là mô tả hành vi, không phải input."""
+"""Exploratory K-means clustering of agent behavior before t_e"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from ..metrics.collector import RunResult
 
 
 def agent_features(result: RunResult, n_agents: int) -> pd.DataFrame:
-    """Đặc trưng đếm theo agent, chỉ dùng giao dịch trước t_e. Agent chưa từng mua bị tách riêng."""
+    # Build per-agent behavior counts before t_e and flag buyers
     t_e = result.t_e if result.t_e is not None else 10**9
     rows = np.zeros((n_agents, 5))
     for tr in result.trades:
@@ -34,7 +34,7 @@ def cluster_agents(
     k_range: range = range(2, 6),
     seed: int = 0,
 ) -> dict[str, object]:
-    """Chuẩn hóa log1p + z-score, chọn k theo silhouette. Chỉ phân cụm nhóm đã từng mua."""
+    # Cluster buyers on scaled features and select k by silhouette score
     from sklearn.cluster import KMeans
     from sklearn.metrics import silhouette_score
 
@@ -50,7 +50,7 @@ def cluster_agents(
 
     x = np.log1p(buyers[cols].to_numpy(dtype=float))
     sd = x.std(axis=0)
-    keep = sd > 1e-12  # bỏ feature hằng, tránh chia cho 0
+    keep = sd > 1e-12  # Drop near-constant features before scaling.
     if keep.sum() == 0:
         out["status"] = "no_variance"
         return out
