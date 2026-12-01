@@ -1,9 +1,10 @@
-"""Kiểm tra cấu trúc package, chỉ số dẫn xuất, cohort t_e và các cụm thí nghiệm."""
+"""Tests for derived metrics, cohort timing, and experiment scenarios"""
 
 from __future__ import annotations
 
 import math
 
+from the_hype_cycle.experiments import cluster4_same_adoption  # noqa: F401
 from the_hype_cycle.analysis import agent_features, bootstrap_ci, cluster_agents, interaction_contrast
 from the_hype_cycle.config import SimulationConfig
 from the_hype_cycle.experiments import (
@@ -40,8 +41,8 @@ def test_cohort_te_retention_is_monotone_and_starts_at_one() -> None:
     res = _run(cfg)
     assert res.t_e == cfg.shock.end_tick
     assert res.cohort_size > 0
-    assert res.cohort_active[0] == res.cohort_size  # active đầu tick t_e theo định nghĩa
-    assert all(b <= a for a, b in zip(res.cohort_active, res.cohort_active[1:]))  # attrition là trạng thái cuối
+    assert res.cohort_active[0] == res.cohort_size
+    assert all(b <= a for a, b in zip(res.cohort_active, res.cohort_active[1:]))
 
 
 def test_derive_metrics_are_consistent() -> None:
@@ -90,3 +91,87 @@ def test_celebrity_raises_adoption_above_baseline() -> None:
     a = _run(cells["A_baseline"]).ticks[-1].cumulative_adopters
     c = _run(cells["C_celebrity"]).ticks[-1].cumulative_adopters
     assert c > a
+
+
+from dataclasses import replace  # noqa: E402
+
+from the_hype_cycle.agents.agent import TradeRecord  # noqa: E402
+from the_hype_cycle.config import ShockConfig  # noqa: E402
+from the_hype_cycle.metrics.collector import RunResult, TickMetrics  # noqa: E402
+
+
+def _tm(tick: int, cum: int) -> TickMetrics:
+    return TickMetrics(
+        tick=tick, aware_count=0, active_open=0, active_close=0, new_adopters=0, cumulative_adopters=cum,
+        shock_strength=0.0, demand_use=0, demand_spec=0, demand_total=0, unfilled_bids=0, blocked_cash=0,
+        blocked_price_cost=0, primary_stock_open=0, secondary_stock_open=0, supply_open=0, spec_held_close=0,
+        new_listings=0, trades_total=0, trades_primary=0, trades_secondary=0, trades_use=0, trades_spec=0,
+        trades_fomo=0, price_open=75.0, price_close=75.0, fair_value=75.0, demand_pressure=0.0, scarcity_open=0.0,
+    )
+
+
+def _use_trade(tick: int, fomo: bool) -> TradeRecord:
+    return TradeRecord(
+        tick=tick, unit_id=tick, buyer_id=tick, seller_id=None, source="primary", purpose="use", price=75.0,
+        fee=0.0, fomo_dependent=fomo, u_private=0.5, u_social=0.1, u_event=0.1, u_scarcity=0.0, c_price=0.1,
+    )
+
+
+def test_te_convention_excludes_trade_exactly_at_te() -> None:
+    """Verify that opening t_e metrics exclude trades at t_e."""
+    cfg = SimulationConfig(
+        population=SimulationConfig().population.__class__(n_agents=10),
+        shock=ShockConfig(enabled=True, start_tick=0, duration=2),
+        horizon=4,
+    )
+    res = RunResult(block_seed=0)
+    res.ticks = [_tm(0, 1), _tm(1, 2), _tm(2, 3), _tm(3, 3)]
+    res.trades = [_use_trade(0, False), _use_trade(1, False), _use_trade(2, True)]
+    res.t_e = 2
+    d = derive(res, cfg)
+    assert d["cumulative_adoption_te"] == 0.2
+    assert d["fomo_rate_use_pre_te"] == 0.0
+    assert d["cumulative_adoption_end"] == 0.3
+
+
+def test_te_adoption_matches_engine_cohort_convention() -> None:
+    cfg = cluster1_social_x_celebrity(1)["D_media_celebrity"]
+    res = _run(cfg)
+    t_e = cfg.shock.end_tick
+    n_before = sum(1 for tr in res.trades if tr.purpose == "use" and tr.tick < t_e)
+    assert derive(res, cfg)["cumulative_adoption_te"] == n_before / cfg.population.n_agents
+
+
+def test_pilot_milestones_and_block_rates_exported() -> None:
+    cfg = cluster2_scarcity_x_reseller(2)["normal_reseller_on"]
+    d = derive(_run(cfg), cfg)
+    for key in ("t_stockout", "t_roi_pass", "t_spec_fill", "t_resale_fill", "first_unreached_milestone",
+                "blocked_cash_share", "blocked_price_cost_share", "t_cash_breakpoint", "secondary_trades_total"):
+        assert key in d
+    assert d["t_resale_fill"] is not None and d["first_unreached_milestone"] is None
+    cfg_off = cluster2_scarcity_x_reseller(2)["normal_reseller_off"]
+    d_off = derive(_run(cfg_off), cfg_off)
+    assert d_off["t_spec_fill"] is None and d_off["first_unreached_milestone"] in {"stockout", "roi_pass", "spec_fill"}
+
+
+def test_w_intrinsic_switches_at_te_only_when_post_value_set() -> None:
+    base = cluster4_same_adoption(0)["H_shock"]
+    eng = SimulationEngine(base.with_updates(horizon=3))
+    eng.step(0)
+    assert eng._w_int == base.utility.w_intrinsic
+    cfg_eq = cluster4_same_adoption(0, w_i_post_common=1.1)["H_shock"]
+    eng2 = SimulationEngine(cfg_eq)
+    eng2.step(cfg_eq.shock.end_tick - 1)
+    assert eng2._w_int == cfg_eq.utility.w_intrinsic
+    eng2.step(cfg_eq.shock.end_tick)
+    assert eng2._w_int == 1.1
+
+
+def test_eqw_branch_identical_before_te() -> None:
+    from the_hype_cycle.experiments import cluster4_locked_branches
+
+    locked = dict(w_i_preference=1.4, c0_preference=0.3, w_i_shock=0.8, c0_shock=0.85, w_i_common=1.1)
+    cells = cluster4_locked_branches(0, locked)
+    a = _run(cells["H_shock"].with_updates(horizon=cells["H_shock"].shock.end_tick))
+    b = _run(cells["H_shock_eqw"].with_updates(horizon=cells["H_shock"].shock.end_tick))
+    assert a.trades == b.trades

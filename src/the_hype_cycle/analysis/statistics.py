@@ -1,4 +1,4 @@
-"""Thống kê theo block seed (§53, §61): contrast theo cặp, tương tác 2x2 và bootstrap block."""
+"""Seed-block bootstrap intervals, paired contrasts, and factorial interactions"""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def bootstrap_ci(
     level: float = 0.95,
     seed: int = 12345,
 ) -> dict[str, float]:
-    """Trung bình, khoảng tin cậy bootstrap (lấy lại cả block) và n block hợp lệ."""
+    # Estimate the mean and confidence interval by resampling valid seed blocks
     x = _clean(per_block)
     if x.size == 0:
         return {"n": 0, "mean": float("nan"), "ci_low": float("nan"), "ci_high": float("nan")}
@@ -29,7 +29,7 @@ def bootstrap_ci(
 def paired_contrast(
     treated: list[float | None], control: list[float | None], **kw: float
 ) -> dict[str, float]:
-    """Contrast theo từng block (cùng index = cùng seed), rồi tổng hợp. Block thiếu giá trị bị bỏ."""
+    # Summarize within-seed contrasts across complete pairs
     diffs = [
         (a - b) if (a is not None and b is not None) else None for a, b in zip(treated, control)
     ]
@@ -43,7 +43,7 @@ def interaction_contrast(
     y_d: list[float | None],
     **kw: float,
 ) -> dict[str, float]:
-    """Delta_interaction = (Y_D - Y_C) - (Y_B - Y_A), tính trong từng block (§53)."""
+    # Estimate the 2x2 interaction using within-seed contrasts
     vals: list[float | None] = []
     for a, b, c, d in zip(y_a, y_b, y_c, y_d):
         vals.append(None if None in (a, b, c, d) else (d - c) - (b - a))

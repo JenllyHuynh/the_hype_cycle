@@ -1,4 +1,4 @@
-"""Sweep độ nhạy một trục và ghép profile cho Experiment H (§57, §58, §62)."""
+"""One-parameter sensitivity sweeps and profile matching for Experiment H"""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def one_at_a_time(
     seeds: Sequence[int],
     metrics: Sequence[str],
 ) -> list[dict[str, float | None]]:
-    """Thay một tham số, giữ nguyên cùng seed block. Trả một dòng cho mỗi (giá trị, seed)."""
+    #Sweep one parameter across the same seed blocks
     rows: list[dict[str, float | None]] = []
     for v in values:
         for seed in seeds:
@@ -39,9 +39,7 @@ def match_h_profiles(
     tolerance: float = 0.02,
     **profile_kwargs: float,
 ) -> dict[str, float | bool]:
-    """Pilot sweep: giữ profile 'preference' cố định, chọn C_0 của profile 'shock' sao cho chênh lệch
-    adoption trung bình tại t_e nhỏ nhất. Dùng seed pilot, tách khỏi seed đánh giá (§60).
-    """
+    # Tune shock strength on pilot seeds to match mean adoption at t_e
     n_cfg = cluster4_same_adoption(0, **profile_kwargs)
 
     def adoption(cfg: SimulationConfig) -> float:

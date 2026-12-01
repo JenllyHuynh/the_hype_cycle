@@ -1,4 +1,4 @@
-"""Per-tick metrics, 4-milestone diagnostic tracker, and run results (§47-48)."""
+"""Per-tick metrics, 4-milestone diagnostic tracker, and run results"""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ class TickMetrics:
 
 @dataclass(slots=True)
 class MilestoneTracker:
-    """Tracks the 4 diagnostic milestone ticks per seed block."""
+    # Track four diagnostic milestones per seed block
 
     t_stockout_primary: int | None = None
     t_first_roi_pass: int | None = None
@@ -59,9 +59,8 @@ class RunResult:
     formation_tick: int | None = None
     death_tick: int | None = None
     lull_ticks: list[int] = field(default_factory=list)
-    # Cohort active tại đầu tick t_e (§48, §56): kích thước và số người còn active ở t_e + k.
+    # Cohort membership is fixed at the opening of t_e.
     t_e: int | None = None
     cohort_size: int = 0
     cohort_active: list[int] = field(default_factory=list)
-    # Số tick active (đầu tick) của từng agent trước t_e, dùng cho phân cụm (§64).
-    active_ticks_pre: list[int] = field(default_factory=list)
+    active_ticks_pre: list[int] = field(default_factory=list)  # Count opening activity before t_e.

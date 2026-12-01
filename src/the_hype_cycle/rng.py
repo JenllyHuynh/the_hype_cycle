@@ -1,4 +1,4 @@
-"""Keyed deterministic RNG streams for paired seed blocks (§60)."""
+"""Keyed deterministic RNG streams for paired seed blocks"""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ def _derive_uint64(block_seed: int, *keys: int | str) -> int:
 
 
 class BlockRNG:
-    """Provides isolated RNG streams so scenario branching avoids RNG drift."""
+    # Provides isolated RNG streams so scenario branching avoids RNG drift
 
     def __init__(self, block_seed: int) -> None:
         self.block_seed = block_seed

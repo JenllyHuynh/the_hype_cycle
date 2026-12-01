@@ -1,4 +1,4 @@
-"""Shared factories for small, hand-verifiable Level-1 validation tests (§73)."""
+"""Shared factories for Level 1 validation tests"""
 
 from __future__ import annotations
 

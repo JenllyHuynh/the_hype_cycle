@@ -1,4 +1,4 @@
-"""Phân tích: thống kê theo block, sensitivity sweep và K-Means (§61-64)."""
+"""Seed-block statistics, sensitivity sweeps, and K-means clustering."""
 
 from .clustering import agent_features, cluster_agents
 from .sensitivity import match_h_profiles, one_at_a_time

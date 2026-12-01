@@ -1,4 +1,4 @@
-"""Agent traits, mutable state, inventory lots, bids, and trade records (§5, §17)."""
+"""Agent traits, mutable state, inventory lots, bids, and trade records"""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ class TradeRecord:
     tick: int
     unit_id: int
     buyer_id: int
-    seller_id: int | None  # None for primary market
+    seller_id: int | None  # None for primary trades.
     source: SupplySource
     purpose: Purpose
     price: float

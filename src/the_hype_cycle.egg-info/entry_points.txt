@@ -1,0 +1,2 @@
+[console_scripts]
+hype-cycle = the_hype_cycle.main:main

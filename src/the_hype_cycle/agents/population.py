@@ -1,4 +1,4 @@
-"""Heterogeneous population generator (§7)."""
+"""Heterogeneous population generator"""
 
 from __future__ import annotations
 

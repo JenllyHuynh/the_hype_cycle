@@ -1,4 +1,4 @@
-"""Biểu đồ theo §63. Dùng backend Agg để chạy được trên máy không có màn hình."""
+"""Render simulation plots with a headless backend"""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def _shock_span(ax, cfg: SimulationConfig) -> None:
 
 
 def plot_diffusion(result: RunResult, cfg: SimulationConfig, path: str, title: str = "") -> None:
-    """Cumulative consumer adoption và active share trên hai chuỗi riêng (§63)."""
+    # Plot cumulative adoption and active share as separate series
     n = cfg.population.n_agents
     t = [m.tick for m in result.ticks]
     fig, ax = plt.subplots(figsize=(8, 4))
@@ -36,7 +36,7 @@ def plot_diffusion(result: RunResult, cfg: SimulationConfig, path: str, title: s
 
 
 def plot_market(result: RunResult, cfg: SimulationConfig, path: str, title: str = "") -> None:
-    """Giá niêm yết cạnh Fair Value, kèm cầu, cung và lượng khớp (§63)."""
+    # Plot listed price, fair value, demand, supply, and fills
     t = [m.tick for m in result.ticks]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(8, 6), sharex=True)
     a1.plot(t, [m.price_open for m in result.ticks], label="listed price")
@@ -57,7 +57,7 @@ def plot_market(result: RunResult, cfg: SimulationConfig, path: str, title: str 
 
 
 def plot_retention(results: dict[str, RunResult], path: str, title: str = "") -> None:
-    """Đường retention của cohort active tại t_e, so nhiều ô trên cùng mốc (§63)."""
+    # Compare retention of the opening t_e cohort across experiment cells"
     fig, ax = plt.subplots(figsize=(8, 4))
     for name, res in results.items():
         if res.cohort_size > 0:

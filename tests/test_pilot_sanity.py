@@ -1,4 +1,4 @@
-"""Pilot sanity tests: variable-degree WS exposure, Death-after-Formation, and multi-wave milestones."""
+"""Pilot checks for variable-degree exposure, trend lulls, and multi-wave supply"""
 
 from __future__ import annotations
 
@@ -31,17 +31,14 @@ def test_death_only_after_formation_and_lull_tracking() -> None:
         ),
         n_agents=1000,
     )
-    # 5 quiet ticks before formation must NOT trigger death
     for t in range(5):
         tracker.update(t, cumulative_adopters=10, new_adopters=0, active_close=0, secondary_trades=0)
     assert tracker.formation_tick is None
     assert tracker.finalize() is None
 
-    # Cross formation at tick 5, then quiet for 3 ticks (6, 7, 8) -> candidate death at 8
     tracker.update(5, cumulative_adopters=60, new_adopters=50, active_close=50, secondary_trades=0)
     for t in (6, 7, 8):
         tracker.update(t, cumulative_adopters=60, new_adopters=0, active_close=5, secondary_trades=0)
-    # Reactivate at tick 9 -> tick 8 logged as lull, not final death
     tracker.update(9, cumulative_adopters=70, new_adopters=10, active_close=30, secondary_trades=0)
     assert tracker.lull_ticks == [8]
     assert tracker.finalize() is None
