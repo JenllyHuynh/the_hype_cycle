@@ -24,6 +24,10 @@ EVAL_SEEDS = tuple(range(200, 215))
 
 H_ADOPTION_TOL = 0.02
 H_MIN_FOMO_GAP = 0.30
+H_BRANCHES = {
+    "own_w_I": ("H_shock", "H_preference"),
+    "same_w_I_from_te": ("H_shock_eqw", "H_preference_eqw"),
+}
 
 
 def _derive_run(cfg) -> dict:
@@ -151,19 +155,18 @@ def evaluate_h(locked: dict[str, float], seeds: Sequence[int] = EVAL_SEEDS) -> t
         sub = runs[runs["cell"] == cell].sort_values("block_seed")
         return [None if pd.isna(v) else float(v) for v in sub[col]]
 
-    metrics = [
-        "cumulative_adoption_te", "fomo_rate_use_pre_te", "external_share_use_pre_te",
-        "post_shock_active_auc", "retention_lag_10", "retention_lag_20", "price_drawdown",
-        "trend_lifetime", "cumulative_adoption_end",
-    ]
+    opening_metrics = ("cumulative_adoption_te", "fomo_rate_use_pre_te",
+                       "external_share_use_pre_te", "cohort_te_size")
+    post_metrics = ("post_shock_active_auc", "auc_cohort_te", "auc_new_adopters",
+                    "retention_lag_10", "retention_lag_20",
+                    "post_shock_price_drawdown", "post_shock_price_runup")
+    end_metrics = ("trend_lifetime", "cumulative_adoption_end")
     out = []
-    for branch, (shock_cell, pref_cell) in {
-        "own_w_I": ("H_shock", "H_preference"),
-        "same_w_I_from_te": ("H_shock_eqw", "H_preference_eqw"),
-    }.items():
+    for branch, (shock_cell, pref_cell) in H_BRANCHES.items():
+        metrics = (*post_metrics, *end_metrics)
+        if branch == "own_w_I":
+            metrics = (*opening_metrics, *post_metrics, "price_at_te", *end_metrics)
         for m in metrics:
-            if branch == "same_w_I_from_te" and m in ("cumulative_adoption_te", "fomo_rate_use_pre_te", "external_share_use_pre_te"):
-                continue  # Both branches are identical before t_e.
             ci = paired_contrast(per_seed(shock_cell, m), per_seed(pref_cell, m))
             out.append({"branch": branch, "metric": m, "contrast": "shock - preference", **ci})
     return runs, pd.DataFrame(out)
@@ -175,6 +178,65 @@ def run_h_pipeline(out: Path, pilot_seeds: Sequence[int] = PILOT_SEEDS, eval_see
     grid.to_csv(out / "h_match_grid.csv", index=False)
     locked = lock_h_pair(grid, out / "h_locked_pair.json")
     runs, contrast = evaluate_h(locked, eval_seeds)
+    _write_h_evaluation(out, runs, contrast, eval_seeds)
+    return grid, locked, runs, contrast
+
+
+def h_eval_checks(runs: pd.DataFrame, seeds: Sequence[int]) -> dict:
+    by_cell = runs.groupby("cell")["block_seed"].apply(lambda x: sorted(int(v) for v in x))
+    expected_cells = {cell for pair in H_BRANCHES.values() for cell in pair}
+    expected_seeds = sorted(seeds)
+    pref = runs[runs["cell"] == "H_preference"].set_index("block_seed")["cumulative_adoption_te"]
+    shock = runs[runs["cell"] == "H_shock"].set_index("block_seed")["cumulative_adoption_te"]
+    gap = (shock - pref).dropna()
+    residuals = runs["auc_decomp_residual"].abs()
+    return {
+        "eval_seeds": list(map(int, seeds)),
+        "n_seeds": int(runs["block_seed"].nunique()),
+        "seeds_exactly_200_214": sorted(runs["block_seed"].unique().tolist()) == list(EVAL_SEEDS),
+        "cells": sorted(runs["cell"].unique().tolist()),
+        "each_cell_has_all_seeds": (
+            set(by_cell.index) == expected_cells and all(v == expected_seeds for v in by_cell)
+        ),
+        "max_abs_auc_residual": float(residuals.max()),
+        "auc_parts_sum_to_total": bool(residuals.lt(1e-9).fillna(False).all()),
+        "cohort_equals_active_open_at_te": bool(
+            runs["cohort_matches_active_open_te"].eq(True).fillna(False).all()
+        ),
+        "all_runs_have_post_shock_drawdown": bool(runs["post_shock_price_drawdown"].notna().all()),
+        "post_shock_price_drawdown_max_by_cell": runs.groupby("cell")["post_shock_price_drawdown"].max().to_dict(),
+        "adoption_gap_mean_pp": float(gap.mean() * 100),
+        "adoption_gap_max_abs_pp": float(gap.abs().max() * 100),
+        "seeds_over_2pp": int((gap.abs() > H_ADOPTION_TOL + 1e-12).sum()),
+    }
+
+
+def decomposition_table(runs: pd.DataFrame) -> pd.DataFrame:
+    cols = ["cohort_te_size", "post_shock_active_auc", "auc_cohort_te", "auc_new_adopters",
+            "auc_decomp_residual", "cohort_share_of_auc", "new_adopters_post_te"]
+    t = runs.groupby("cell")[cols].mean()
+    t["n"] = runs.groupby("cell").size()
+    return t.reset_index()
+
+
+def _write_h_evaluation(out: Path, runs: pd.DataFrame, contrast: pd.DataFrame, seeds: Sequence[int]):
+    checks = h_eval_checks(runs, seeds)
+    for key in ("each_cell_has_all_seeds", "auc_parts_sum_to_total",
+                "cohort_equals_active_open_at_te", "all_runs_have_post_shock_drawdown"):
+        if not checks[key]:
+            raise ValueError(f"Experiment H evaluation failed: {key}")
+
     runs.to_csv(out / "h_eval_runs.csv", index=False)
     contrast.to_csv(out / "h_eval_contrasts.csv", index=False)
-    return grid, locked, runs, contrast
+    decomp = decomposition_table(runs)
+    decomp.to_csv(out / "h_eval_auc_decomposition.csv", index=False)
+    (out / "h_eval_checks.json").write_text(json.dumps(checks, indent=2), encoding="utf-8")
+    return decomp, checks
+
+
+def run_h_eval_from_locked(out: Path, locked_path: Path, seeds: Sequence[int] = EVAL_SEEDS):
+    locked = json.loads(locked_path.read_text(encoding="utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    runs, contrast = evaluate_h(locked, seeds)
+    decomp, checks = _write_h_evaluation(out, runs, contrast, seeds)
+    return locked, runs, contrast, decomp, checks

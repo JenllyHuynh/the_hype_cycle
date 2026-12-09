@@ -1,0 +1,13 @@
+{
+  "w_i_preference": 1.6,
+  "c0_preference": 0.3,
+  "w_i_shock": 1.0,
+  "c0_shock": 0.75,
+  "w_i_common": 1.3,
+  "pilot_adoption_gap_mean": 0.0007333333333333414,
+  "pilot_fomo_gap": 0.3536617523689095,
+  "criteria": {
+    "adoption_tol": 0.02,
+    "min_fomo_gap": 0.3
+  }
+}

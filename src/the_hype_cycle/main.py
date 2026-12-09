@@ -55,9 +55,11 @@ def run_cluster(cluster: int, seeds: list[int], out: Path) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser(description="The Hype Cycle ABM")
     ap.add_argument("--cluster", type=int, choices=[1, 2, 3, 4])
-    ap.add_argument("--pilot", choices=["cluster2", "h"], help="pilot 15 seed block (seed pilot 100-114, đánh giá 200-214)")
+    ap.add_argument("--pilot", choices=["cluster2", "h", "h-eval", "i"], help="pilot 15 seed block (seed pilot 100-114, đánh giá 200-214)")
     ap.add_argument("--seeds", type=int, default=5, help="số seed block (0..n-1)")
     ap.add_argument("--out", type=Path, default=Path("outputs"))
+    ap.add_argument("--locked", type=Path, default=None, help="file h_locked_pair.json cho --pilot h-eval")
+    ap.add_argument("--axis", choices=["budget", "w_price"], default=None, help="trục sweep cho --pilot i")
     args = ap.parse_args()
 
     if args.pilot:
@@ -71,6 +73,19 @@ def main() -> None:
             summ = pilot.summarize_cluster2(df)
             summ.to_csv(args.out / "pilot_cluster2_summary.csv", index=False)
             print(summ.to_string(index=False))
+        elif args.pilot == "h-eval":
+            locked_path = args.locked or (args.out / "h_locked_pair.json")
+            locked, runs, contrast, decomp, checks = pilot.run_h_eval_from_locked(args.out, locked_path)
+            print("Locked pair:", locked)
+            print(checks)
+            print(decomp.to_string(index=False))
+            print(contrast.to_string(index=False))
+        elif args.pilot == "i":
+            from . import experiment_i
+
+            axes = [args.axis] if args.axis else list(experiment_i.AXES)
+            summary, _ = experiment_i.run_experiment_i(args.out, axes)
+            print(summary.groupby("axis")["n"].sum().rename("runs").to_string())
         else:
             grid, locked, _, contrast = pilot.run_h_pipeline(args.out)
             print("Locked pair:", locked)

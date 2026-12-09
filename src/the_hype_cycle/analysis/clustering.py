@@ -50,7 +50,7 @@ def cluster_agents(
 
     x = np.log1p(buyers[cols].to_numpy(dtype=float))
     sd = x.std(axis=0)
-    keep = sd > 1e-12  # Drop near-constant features before scaling.
+    keep = sd > 1e-12  # bỏ feature hằng, tránh chia cho 0
     if keep.sum() == 0:
         out["status"] = "no_variance"
         return out

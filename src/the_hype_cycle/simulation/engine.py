@@ -51,6 +51,8 @@ class SimulationEngine:
         self._w_int: float = cfg.utility.w_intrinsic
         self.cohort_te: set[int] = set()
         self.cohort_active: list[int] = []
+        self.post_te_adopters: set[int] = set()
+        self.new_adopter_active: list[int] = []
         self.active_ticks_pre: list[int] = [0] * len(self.agents)
 
     def hazard_rate(self, agent: AgentState) -> float:
@@ -82,6 +84,7 @@ class SimulationEngine:
         best_v = float("-inf")
         best_private = 0.0
 
+        # Option 1: Consumption (valid if never used)
         if not agent.has_used:
             u_int = self._w_int * t.intrinsic_interest
             v_use = u_int + u_ext - c_price
@@ -90,6 +93,7 @@ class SimulationEngine:
                 best_v = v_use
                 best_private = u_int
 
+        # Option 2: Speculative buy (strictly beats use on ties -> use wins ties, §22)
         if (
             u_cfg.resellers_enabled
             and agent.total_spec_units < self.cfg.population.spec_inventory_cap
@@ -97,7 +101,7 @@ class SimulationEngine:
             and u_spec > 0.0
         ):
             v_flip = u_spec + u_ext - c_price
-            if v_flip > t.purchase_threshold and v_flip > best_v:  # "use" wins ties.
+            if v_flip > t.purchase_threshold and v_flip > best_v:
                 best_purpose = "speculative"
                 best_v = v_flip
                 best_private = u_spec
@@ -111,6 +115,7 @@ class SimulationEngine:
         u_post = cfg.utility.w_intrinsic_post
         self._w_int = u_post if (u_post is not None and tick >= self.t_e) else cfg.utility.w_intrinsic
 
+        # 1. Open tick: restock primary, compute shock, snapshot opening state
         self.market.restock(tick)
         shock_t = celebrity_shock(tick, cfg.shock)
         p_open = self.market.price
@@ -128,11 +133,15 @@ class SimulationEngine:
             self.cohort_te = {i for i, flag in enumerate(active_open_flags) if flag}
         if tick >= self.t_e:
             self.cohort_active.append(sum(1 for i in self.cohort_te if active_open_flags[i]))
+            self.new_adopter_active.append(sum(1 for i in self.post_te_adopters if active_open_flags[i]))
 
+        # 2. Listings: evaluate aged speculative lots via hold gain (§28)
         new_listings = 0
+        spec_held_open = 0
         for agent in self.agents:
             if not agent.spec_held:
                 continue
+            spec_held_open += len(agent.spec_held)
             p_hat = forecast_next_price(
                 p_open, p_prev, agent.traits.lambda_trend, cfg.pricing.r_max
             )
@@ -151,6 +160,7 @@ class SimulationEngine:
         supply_open = self.market.listed_units
         scarcity_open = self.market.current_scarcity()
 
+        # 3. Collect valid bids (awareness update + utility + affordability brake + FOMO counterfactual)
         local_l = compute_local_exposure(active_open_flags, self.neighbors)
         bids: list[Bid] = []
         blocked_cash = 0
@@ -203,6 +213,7 @@ class SimulationEngine:
             )
 
             if decision.purpose is None:
+                # Measure affordability brake (§19)
                 no_price_eval = self._evaluate_choice(
                     agent=agent,
                     cash=cash_open[i],
@@ -221,7 +232,7 @@ class SimulationEngine:
                         blocked_price_cost += 1
                 continue
 
-            # Hold awareness and the opening state fixed in the FOMO counterfactual.
+            # Local FOMO counterfactual (§26) on the exact opening snapshot
             cf_eval = self._evaluate_choice(
                 agent=agent,
                 cash=cash_open[i],
@@ -256,9 +267,10 @@ class SimulationEngine:
         demand_spec = sum(1 for b in bids if b.purpose == "speculative")
         demand_total = len(bids)
 
+        # 4. Match & settle at opening quote P_t
         trades = self.market.match_and_settle(tick, bids, self.agents, self.rng)
 
-        # New buyers first face attrition on the following tick.
+        # 5. Update attention: attrition on opening-active users, new use-buyers active next tick
         for i, was_active in enumerate(active_open_flags):
             if was_active:
                 if self.rng.draw_uniform("attrition", tick, i) < self.hazard_rate(self.agents[i]):
@@ -269,6 +281,8 @@ class SimulationEngine:
             if tr.purpose == "use":
                 self.agents[tr.buyer_id].active = True
                 new_adopters += 1
+                if tick >= self.t_e:
+                    self.post_te_adopters.add(tr.buyer_id)
             elif self.milestones.t_first_spec_fill is None:
                 self.milestones.t_first_spec_fill = tick
             if tr.source == "secondary" and self.milestones.t_first_resale_fill is None:
@@ -277,6 +291,7 @@ class SimulationEngine:
         if self.market.primary_stock == 0 and self.milestones.t_stockout_primary is None:
             self.milestones.t_stockout_primary = tick
 
+        # 6. Update price using locked D_t, S_t and record metrics
         pi_t, p_close = self.market.step_price(demand_total, supply_open)
 
         cum_adopters = sum(1 for a in self.agents if a.has_used)
@@ -321,6 +336,7 @@ class SimulationEngine:
             fair_value=self.market.fv,
             demand_pressure=pi_t,
             scarcity_open=scarcity_open,
+            spec_held_open=spec_held_open,
         )
         return metrics, trades
 
@@ -337,5 +353,7 @@ class SimulationEngine:
         result.t_e = self.t_e
         result.cohort_size = len(self.cohort_te)
         result.cohort_active = list(self.cohort_active)
+        result.cohort_ids = {self.agents[i].agent_id for i in self.cohort_te}
+        result.new_adopter_active = list(self.new_adopter_active)
         result.active_ticks_pre = list(self.active_ticks_pre)
         return result

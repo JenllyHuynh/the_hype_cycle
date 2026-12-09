@@ -1,0 +1,41 @@
+{
+  "eval_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214
+  ],
+  "n_seeds": 15,
+  "seeds_exactly_200_214": true,
+  "cells": [
+    "H_preference",
+    "H_preference_eqw",
+    "H_shock",
+    "H_shock_eqw"
+  ],
+  "each_cell_has_all_seeds": true,
+  "max_abs_auc_residual": 2.220446049250313e-16,
+  "auc_parts_sum_to_total": true,
+  "cohort_equals_active_open_at_te": true,
+  "all_runs_have_post_shock_drawdown": true,
+  "post_shock_price_drawdown_max_by_cell": {
+    "H_preference": 0.0,
+    "H_preference_eqw": 0.0,
+    "H_shock": 0.0,
+    "H_shock_eqw": 0.0
+  },
+  "adoption_gap_mean_pp": 0.580000000000002,
+  "adoption_gap_max_abs_pp": 4.900000000000004,
+  "seeds_over_2pp": 7
+}
