@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 
+from conftest import make_agent, make_tiny_config
+
 from the_hype_cycle.experiments import cluster4_same_adoption  # noqa: F401
 from the_hype_cycle.analysis import agent_features, bootstrap_ci, cluster_agents, interaction_contrast
 from the_hype_cycle.config import SimulationConfig
@@ -140,6 +142,47 @@ def test_te_adoption_matches_engine_cohort_convention() -> None:
     t_e = cfg.shock.end_tick
     n_before = sum(1 for tr in res.trades if tr.purpose == "use" and tr.tick < t_e)
     assert derive(res, cfg)["cumulative_adoption_te"] == n_before / cfg.population.n_agents
+
+
+def test_post_shock_drawdown_uses_only_opening_prices_inside_window() -> None:
+    cfg = make_tiny_config(horizon=5)
+    cfg = cfg.with_updates(lifecycle=replace(cfg.lifecycle, post_shock_auc_window=3))
+    result = RunResult(block_seed=0, t_e=1)
+    result.ticks = [
+        replace(_tm(tick, 0), price_open=price)
+        for tick, price in enumerate((200.0, 80.0, 100.0, 90.0, 40.0))
+    ]
+
+    metrics = derive(result, cfg)
+    assert math.isclose(metrics["post_shock_price_drawdown"], 0.10)
+    assert math.isclose(metrics["price_drawdown"], 0.80)
+    assert "auc_new_adopters" in metrics and metrics["auc_new_adopters"] is None
+    assert derive(result, cfg.with_updates(
+        lifecycle=replace(cfg.lifecycle, post_shock_auc_window=5),
+    ))["post_shock_price_drawdown"] is None
+
+
+def test_auc_decomposition_counts_tick_te_buyers_from_the_next_opening() -> None:
+    cfg = make_tiny_config(s_init=1, horizon=3, resellers_enabled=False)
+    cfg = cfg.with_updates(
+        shock=replace(cfg.shock, start_tick=0, duration=1),
+        supply=replace(cfg.supply, restock_schedule=((1, 1),)),
+        pricing=replace(cfg.pricing, alpha=0.0),
+        retention=replace(cfg.retention, h_min=0.0, h_max=0.0),
+        lifecycle=replace(cfg.lifecycle, post_shock_auc_window=2),
+    )
+    agents = [make_agent(0), make_agent(1)]
+    result = SimulationEngine(cfg, agents=agents, neighbors=[(), ()]).run()
+    metrics = derive(result, cfg)
+
+    assert [trade.tick for trade in result.trades] == [0, 1]
+    assert result.cohort_active == [1, 1]
+    assert result.new_adopter_active == [0, 1]
+    assert metrics["cohort_te_size"] == 1
+    assert metrics["auc_cohort_te"] == 1.0
+    assert metrics["auc_new_adopters"] == 0.5
+    assert metrics["post_shock_active_auc"] == 1.5
+    assert metrics["auc_decomp_residual"] == 0.0
 
 
 def test_pilot_milestones_and_block_rates_exported() -> None:

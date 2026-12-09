@@ -1,0 +1,24 @@
+branch,metric,contrast,n,mean,ci_low,ci_high
+own_w_I,cumulative_adoption_te,shock - preference,50,0.0028800000000000115,-0.003979999999999992,0.009441000000000015
+own_w_I,fomo_rate_use_pre_te,shock - preference,50,0.35006523769541914,0.3430608136378673,0.3570661847487974
+own_w_I,external_share_use_pre_te,shock - preference,50,0.22177586983938763,0.21932921128672178,0.22413385983150028
+own_w_I,cohort_te_size,shock - preference,50,-34.78,-37.36,-32.3395
+own_w_I,post_shock_active_auc,shock - preference,50,-0.34954,-0.37676000000000004,-0.3231185
+own_w_I,auc_cohort_te,shock - preference,50,-0.23822,-0.2594805,-0.218019
+own_w_I,auc_new_adopters,shock - preference,50,-0.11132,-0.12284199999999998,-0.10037900000000002
+own_w_I,retention_lag_10,shock - preference,50,0.00020096521665804445,-0.013544151635098561,0.014688940729178963
+own_w_I,retention_lag_20,shock - preference,50,0.0030137349093406706,-0.0032575656930860677,0.009274861594740854
+own_w_I,post_shock_price_drawdown,shock - preference,50,0.0,0.0,0.0
+own_w_I,post_shock_price_runup,shock - preference,50,-0.18815219858772242,-0.20119092983018044,-0.17479941541643404
+own_w_I,price_at_te,shock - preference,50,3.903964533638432,3.079486941996318,4.779168932762796
+own_w_I,trend_lifetime,shock - preference,48,-29.8125,-36.89635416666667,-22.999479166666664
+own_w_I,cumulative_adoption_end,shock - preference,50,-0.022639999999999983,-0.029460499999999976,-0.015659499999999993
+same_w_I_from_te,post_shock_active_auc,shock - preference,50,-0.25327999999999995,-0.2787055,-0.22896
+same_w_I_from_te,auc_cohort_te,shock - preference,50,-0.23822,-0.2594805,-0.218019
+same_w_I_from_te,auc_new_adopters,shock - preference,50,-0.015059999999999997,-0.0267605,-0.003379999999999998
+same_w_I_from_te,retention_lag_10,shock - preference,50,0.00020096521665804445,-0.013544151635098561,0.014688940729178963
+same_w_I_from_te,retention_lag_20,shock - preference,50,0.0030137349093406706,-0.0032575656930860677,0.009274861594740854
+same_w_I_from_te,post_shock_price_drawdown,shock - preference,50,0.0,0.0,0.0
+same_w_I_from_te,post_shock_price_runup,shock - preference,50,-0.12228612327732918,-0.13523950601461385,-0.10915037720505542
+same_w_I_from_te,trend_lifetime,shock - preference,49,-21.79591836734694,-28.245408163265306,-15.693877551020408
+same_w_I_from_te,cumulative_adoption_end,shock - preference,50,-0.005719999999999992,-0.012139999999999982,0.0005605000000000067

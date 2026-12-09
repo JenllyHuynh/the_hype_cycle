@@ -67,7 +67,7 @@ class Market:
     def add_listing(self, lot: InventoryLot, tick: int) -> None:
         # List a speculative lot for resale
         lot.listed_tick = tick
-        self.secondary_listings.append(lot)  # Listings stay open until filled.
+        self.secondary_listings.append(lot)
         self.secondary_listings.sort(key=lambda item: (item.listed_tick or 0, item.unit_id))
 
     def match_and_settle(

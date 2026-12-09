@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from statistics import median
 
 from ..config import SimulationConfig
 from .collector import RunResult
@@ -67,10 +68,50 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
     )
 
     k_window = lc.post_shock_auc_window
-    if t_e + k_window <= len(ticks):
-        out["post_shock_active_auc"] = sum(t.active_open for t in ticks[t_e : t_e + k_window]) / n
+    post_shock = ticks[t_e : t_e + k_window] if t_e + k_window <= len(ticks) else []
+    active_auc = sum(t.active_open for t in post_shock) / n if post_shock else None
+    out["post_shock_active_auc"] = active_auc
+    if post_shock:
+        win_prices = [t.price_open for t in post_shock]
+        out["post_shock_price_drawdown"] = max_drawdown(win_prices)
+        out["post_shock_price_start"] = win_prices[0]
+        out["post_shock_price_min"] = min(win_prices)
+        out["post_shock_price_max"] = max(win_prices)
+        # Maximum increase relative to an earlier low in the same window.
+        low, runup = math.inf, 0.0
+        for px in win_prices:
+            low = min(low, px)
+            runup = max(runup, px / low - 1.0)
+        out["post_shock_price_runup"] = runup
     else:
-        out["post_shock_active_auc"] = None
+        for key in (
+            "post_shock_price_drawdown", "post_shock_price_start",
+            "post_shock_price_min", "post_shock_price_max", "post_shock_price_runup",
+        ):
+            out[key] = None
+
+    # Both components are tracked independently from total opening activity.
+    if (
+        active_auc is not None
+        and len(result.cohort_active) >= k_window
+        and len(result.new_adopter_active) >= k_window
+    ):
+        auc_c = sum(result.cohort_active[:k_window]) / n
+        auc_n = sum(result.new_adopter_active[:k_window]) / n
+        out["auc_cohort_te"] = auc_c
+        out["auc_new_adopters"] = auc_n
+        out["auc_decomp_residual"] = auc_c + auc_n - active_auc
+        out["cohort_share_of_auc"] = _ratio(auc_c, auc_c + auc_n)
+    else:
+        out["auc_cohort_te"] = out["auc_new_adopters"] = out["auc_decomp_residual"] = out["cohort_share_of_auc"] = None
+    out["cohort_matches_active_open_te"] = (
+        ticks[t_e].active_open == result.cohort_size if t_e < len(ticks) else None
+    )
+    out["new_adopters_post_te"] = sum(t.new_adopters for t in ticks[t_e:])
+    out["price_at_te"] = ticks[t_e].price_open if t_e < len(ticks) else None
+    out["primary_stock_at_te"] = ticks[t_e].primary_stock_open if t_e < len(ticks) else None
+    out["secondary_stock_at_te"] = ticks[t_e].secondary_stock_open if t_e < len(ticks) else None
+    out["spec_held_at_te"] = ticks[t_e].spec_held_open if t_e < len(ticks) else None
     for lag in lc.post_shock_retention_lags:
         if result.cohort_size > 0 and lag < len(result.cohort_active):
             out[f"retention_lag_{lag}"] = result.cohort_active[lag] / result.cohort_size
@@ -78,6 +119,7 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
             out[f"retention_lag_{lag}"] = None
     out["cohort_te_size"] = result.cohort_size
 
+    # giao dịch, FOMO, đầu cơ
     trades = result.trades
     n_tr = len(trades)
     out["trades_total"] = n_tr
@@ -85,6 +127,13 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
     out["speculation_rate"] = _ratio(sum(1 for t in trades if t.purpose == "speculative"), n_tr)
 
     use_pre = [t for t in trades if t.purpose == "use" and t.tick < t_e]
+    out["median_adoption_tick_pre_te"] = median(t.tick for t in use_pre) if use_pre else None
+    cohort_ids = result.cohort_ids or set()
+    cohort_trades = [t for t in use_pre if t.buyer_id in cohort_ids]
+    out["cohort_fomo_share_te"] = (
+        _ratio(sum(t.fomo_dependent for t in cohort_trades), len(cohort_trades))
+        if len(cohort_trades) == result.cohort_size else None
+    )
     out["fomo_rate_use_pre_te"] = _ratio(sum(1 for t in use_pre if t.fomo_dependent), len(use_pre))
     shares = [
         s
@@ -100,13 +149,18 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
     resale_pnl = [t.realized_pnl for t in trades if t.realized_pnl is not None]
     out["resale_pnl_mean"] = sum(resale_pnl) / len(resale_pnl) if resale_pnl else None
 
+    # giá
     fv = ticks[0].fair_value
     prices = [t.price_open for t in ticks]
+    out["price_end"] = ticks[-1].price_close
+    prices_traded = [t.price for t in trades]
+    out["mean_trade_price"] = sum(prices_traded) / len(prices_traded) if prices_traded else None
     out["peak_price"] = max(prices)
     out["peak_price_premium"] = max(prices) / fv - 1.0
     out["price_drawdown"] = max_drawdown(prices)
     out["unfilled_bids_total"] = sum(t.unfilled_bids for t in ticks)
 
+    # mốc pilot
     ms = result.milestones
     chain = [
         ("stockout", ms.t_stockout_primary),
@@ -116,6 +170,7 @@ def derive(result: RunResult, cfg: SimulationConfig) -> dict[str, float | int | 
     ]
     for name, tick_value in chain:
         out[f"t_{name}"] = tick_value
+    # Mắt xích đầu tiên chưa đạt, trả lời "vì sao resale ít". None nghĩa là đủ cả bốn mốc
     out["first_unreached_milestone"] = next((name for name, v in chain if v is None), None)
     out["secondary_trades_total"] = sum(t.trades_secondary for t in ticks)
     out["spec_trades_total"] = sum(t.trades_spec for t in ticks)

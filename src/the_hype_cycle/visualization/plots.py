@@ -72,3 +72,4 @@ def plot_retention(results: dict[str, RunResult], path: str, title: str = "") ->
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
+

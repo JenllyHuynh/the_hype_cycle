@@ -1,0 +1,2271 @@
+{
+  "working_tree_git_head": "7d74608bd401bfd34b12fda502c42692b35a48b0",
+  "source_sha256": {
+    "__init__.py": "6eed16c73124db079af1593a9a14748013fc2f80107f3c1d06e16450639c74bb",
+    "agents/__init__.py": "f169ed83c3637b67629daf680c53fd9f566bf57a218b6480f78d2fc5ebfa0b73",
+    "agents/agent.py": "fd8d99d0dc755f77f6f0048cff5cabbd1e194784fecf075ec54d5008ac52be95",
+    "agents/population.py": "6e45f6eeaa7db9692177e6d78dce3f2e941cbfb0b90e0249fc1b32c6aaa1826b",
+    "analysis/__init__.py": "6d9fb85fa7c5b1e8c247b102039c24f3e34ba2ef5eb0177d31b6f4ae383e4112",
+    "analysis/clustering.py": "cd22c84f71a05cb5bc99e41e381f6bc788cd61e85717d1dd0e912f9103295d5e",
+    "analysis/sensitivity.py": "5aab86f892a66df38111bd83943797ac863ad06e27c8fa176fe94d96b7e13d82",
+    "analysis/statistics.py": "5c1546fdd723ee90ac5e29880dc9a99235ac7740e68e496d5db8b5bab424dfb0",
+    "config.py": "ac9b4dd5e3d8d4fc8dc55ac596bcfc131c83ab5fce4142cd1de4605e89c5db2d",
+    "events/__init__.py": "021a70b69530920fb2f3aacc4810410eccc514a3c11473734fd6593ea2578b2a",
+    "events/external_events.py": "defaa393bde69a4570ffc7fa7b09a0b48c6973d929370f005e21893da50fb204",
+    "experiment_i.py": "6e3b2581c52ea0920b2889e8e437018f002283929c9c051776ce6421d6712b4f",
+    "experiments/__init__.py": "424cf464c4948ddddc5124136cd332e6b25b15e632fab998ea4b008511ecd2ba",
+    "experiments/clusters.py": "ae06e4d72e6be9baaf67cb3684ce1627d1bf0fbbe239ff259c4c175e7531dc20",
+    "main.py": "d56fa43aaa6282f37015fc64258fdf7695f1b22e4801f64a6596989df0939fd1",
+    "market/__init__.py": "1e4b6dd809fc97af158763dd33427aa2683f644f1d1ebe0dc3b846b58e6b605f",
+    "market/market.py": "72afa7fca344ec81bdaab2bfe02171c835eab30423cf7e08e01d51abb40d64aa",
+    "market/pricing.py": "9540b0e09e857963152158f996639dca8f794693913dd09d153d7b2ce9b31895",
+    "metrics/__init__.py": "4a44dd6621ccdc29148a7e5b84f119107cd6a27f89e0e268c09a798384162da8",
+    "metrics/collector.py": "008c7288f61643f206df96b23662f52bbe00e91a0430006ecf03f62759118de7",
+    "metrics/derived.py": "51cebe62a3ec8791efa3e50c134146dc015e9b6eafb234c5e9e987ff1631fe52",
+    "network/__init__.py": "d35ace06b0f517ec23c629c87fbd2b7b88568e224afc20214c9ab3ea5049a5fa",
+    "network/social_network.py": "a5e30f577c13b8a7c4ea4b81229d5562b2dad55acdbdc2153e37f8657bf82d5b",
+    "pilot.py": "c3dd40e39b85d3af675a6018d5126b29d3fea8cf93be7c54036d9f47cd8a1d46",
+    "rng.py": "3f639c9840ece7bd58077336df738c5bfca4b1d3616d581bfca44d58daa6dc13",
+    "simulation/__init__.py": "0c4408d419ba8aae87370bb6bcf64ab3568b9fe79bf9c5be44787a0d2cf089c4",
+    "simulation/engine.py": "32a0fc7c78cb062901b314913483c1beb587847630416485bad798c89e293b80",
+    "simulation/lifecycle.py": "8c6c4889cbff07f1f17f3beb75beee6657008069baec989b88bd5ce3e2fe175f",
+    "visualization/__init__.py": "cd1f595a6f532978165ef7006ada2734f0b2cff0c130923db429ffd7227f4c59",
+    "visualization/plots.py": "23eff2a4d076cff3914d121615b8719de4b9da9d8f0af0c7a519366b3bb4b0a7"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "networkx": "3.7"
+  },
+  "seed_blocks": {
+    "cluster_1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "cluster_2": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "cluster_3": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "cluster_4_h": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249
+    ],
+    "cluster_2_diagnostic": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "experiment_i": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329
+    ]
+  },
+  "bootstrap": {
+    "draws": 4000,
+    "confidence_level": 0.95,
+    "rng_seed": 12345,
+    "unit": "paired seed block",
+    "missing": "complete pairs or complete factorial blocks"
+  },
+  "cluster_contrast_weights": {
+    "cluster_1": {
+      "B-A": {
+        "B_media": 1,
+        "A_baseline": -1
+      },
+      "C-A": {
+        "C_celebrity": 1,
+        "A_baseline": -1
+      },
+      "interaction": {
+        "D_media_celebrity": 1,
+        "C_celebrity": -1,
+        "B_media": -1,
+        "A_baseline": 1
+      }
+    },
+    "cluster_2": {
+      "ON-OFF (normal)": {
+        "normal_reseller_on": 1,
+        "normal_reseller_off": -1
+      },
+      "ON-OFF (low)": {
+        "low_reseller_on": 1,
+        "low_reseller_off": -1
+      },
+      "interaction (low-normal)": {
+        "low_reseller_on": 1,
+        "low_reseller_off": -1,
+        "normal_reseller_on": -1,
+        "normal_reseller_off": 1
+      }
+    },
+    "cluster_3": {
+      "ret_only - control": {
+        "ret_only_high_low": 1,
+        "control_low_low": -1
+      },
+      "fv_only - control": {
+        "fv_only_low_high": 1,
+        "control_low_low": -1
+      },
+      "full - control": {
+        "full_high_high": 1,
+        "control_low_low": -1
+      },
+      "interaction": {
+        "full_high_high": 1,
+        "ret_only_high_low": -1,
+        "fv_only_low_high": -1,
+        "control_low_low": 1
+      }
+    }
+  },
+  "cluster_configs": {
+    "cluster_1": {
+      "A_baseline": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": false,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": false,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 700,
+          "s_init": 700,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "B_media": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": false,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 700,
+          "s_init": 700,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "C_celebrity": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": false,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 700,
+          "s_init": 700,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "D_media_celebrity": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 700,
+          "s_init": 700,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      }
+    },
+    "cluster_2": {
+      "normal_reseller_off": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 50,
+          "restock_schedule": [
+            [
+              12,
+              50
+            ],
+            [
+              16,
+              50
+            ],
+            [
+              20,
+              50
+            ],
+            [
+              24,
+              50
+            ]
+          ],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "normal_reseller_on": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 50,
+          "restock_schedule": [
+            [
+              12,
+              50
+            ],
+            [
+              16,
+              50
+            ],
+            [
+              20,
+              50
+            ],
+            [
+              24,
+              50
+            ]
+          ],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": true
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "low_reseller_off": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 15,
+          "restock_schedule": [
+            [
+              12,
+              15
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              20,
+              15
+            ],
+            [
+              24,
+              15
+            ]
+          ],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "low_reseller_on": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 15,
+          "restock_schedule": [
+            [
+              12,
+              15
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              20,
+              15
+            ],
+            [
+              24,
+              15
+            ]
+          ],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": true
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      }
+    },
+    "cluster_3": {
+      "control_low_low": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 250,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.2,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.2,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "ret_only_high_low": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 250,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.2,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.9,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "fv_only_low_high": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 250,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.9,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.2,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "full_high_high": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 250,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.9,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 12.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.9,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      }
+    }
+  },
+  "h_locked_pair": {
+    "w_i_preference": 1.6,
+    "c0_preference": 0.3,
+    "w_i_shock": 1.0,
+    "c0_shock": 0.75,
+    "w_i_common": 1.3,
+    "pilot_adoption_gap_mean": 0.0007333333333333414,
+    "pilot_fomo_gap": 0.3536617523689095,
+    "criteria": {
+      "adoption_tol": 0.02,
+      "min_fomo_gap": 0.3
+    }
+  },
+  "h_cell_configs": {
+    "H_preference": {
+      "horizon": 120,
+      "population": {
+        "n_agents": 1000,
+        "aware_init_frac": 0.01,
+        "intrinsic_alpha": 2.0,
+        "intrinsic_beta": 5.0,
+        "social_alpha": 3.0,
+        "social_beta": 4.0,
+        "scarcity_alpha": 2.0,
+        "scarcity_beta": 6.0,
+        "speculation_alpha": 1.0,
+        "speculation_beta": 10.0,
+        "budget_low": 50.0,
+        "budget_high": 500.0,
+        "threshold_mean": 0.5,
+        "threshold_std": 0.15,
+        "threshold_min": 0.15,
+        "threshold_max": 0.9,
+        "roi_threshold": 0.03,
+        "lambda_trend": 1.0,
+        "hold_threshold": 0.0,
+        "spec_inventory_cap": 3
+      },
+      "network": {
+        "k_neighbors": 10,
+        "rewire_prob": 0.1
+      },
+      "diffusion": {
+        "g_local": 0.6,
+        "g_media": 0.4,
+        "media_enabled": true,
+        "p0_discovery": 0.005,
+        "a_exposure": 0.35,
+        "a_celebrity": 0.3
+      },
+      "shock": {
+        "enabled": true,
+        "start_tick": 10,
+        "duration": 20,
+        "strength": 0.3,
+        "decay_rate": 0.1
+      },
+      "supply": {
+        "s_ref": 700,
+        "s_init": 700,
+        "restock_schedule": [],
+        "primary_cap": null
+      },
+      "pricing": {
+        "base_price": 100.0,
+        "f_min": 0.5,
+        "q_value": 0.5,
+        "initial_price": 75.0,
+        "gamma": 2.5,
+        "alpha": 0.14,
+        "beta": 0.1,
+        "r_max": 0.25,
+        "fee_rate": 0.05
+      },
+      "utility": {
+        "w_intrinsic": 1.6,
+        "w_intrinsic_post": null,
+        "w_social": 0.8,
+        "w_event": 0.6,
+        "w_scarcity": 0.6,
+        "w_spec": 12.0,
+        "r_roi_max": 0.25,
+        "w_price": 0.35,
+        "resellers_enabled": false
+      },
+      "retention": {
+        "q_ret": 0.5,
+        "w_q": 0.6,
+        "h_min": 0.02,
+        "h_max": 0.25
+      },
+      "lifecycle": {
+        "formation_adoption_threshold": 0.05,
+        "death_new_adoption_rate": 0.002,
+        "death_active_share": 0.02,
+        "death_consecutive_ticks": 10,
+        "post_shock_retention_lags": [
+          10,
+          20
+        ],
+        "post_shock_auc_window": 40
+      }
+    },
+    "H_shock": {
+      "horizon": 120,
+      "population": {
+        "n_agents": 1000,
+        "aware_init_frac": 0.01,
+        "intrinsic_alpha": 2.0,
+        "intrinsic_beta": 5.0,
+        "social_alpha": 3.0,
+        "social_beta": 4.0,
+        "scarcity_alpha": 2.0,
+        "scarcity_beta": 6.0,
+        "speculation_alpha": 1.0,
+        "speculation_beta": 10.0,
+        "budget_low": 50.0,
+        "budget_high": 500.0,
+        "threshold_mean": 0.5,
+        "threshold_std": 0.15,
+        "threshold_min": 0.15,
+        "threshold_max": 0.9,
+        "roi_threshold": 0.03,
+        "lambda_trend": 1.0,
+        "hold_threshold": 0.0,
+        "spec_inventory_cap": 3
+      },
+      "network": {
+        "k_neighbors": 10,
+        "rewire_prob": 0.1
+      },
+      "diffusion": {
+        "g_local": 0.6,
+        "g_media": 0.4,
+        "media_enabled": true,
+        "p0_discovery": 0.005,
+        "a_exposure": 0.35,
+        "a_celebrity": 0.3
+      },
+      "shock": {
+        "enabled": true,
+        "start_tick": 10,
+        "duration": 20,
+        "strength": 0.75,
+        "decay_rate": 0.1
+      },
+      "supply": {
+        "s_ref": 700,
+        "s_init": 700,
+        "restock_schedule": [],
+        "primary_cap": null
+      },
+      "pricing": {
+        "base_price": 100.0,
+        "f_min": 0.5,
+        "q_value": 0.5,
+        "initial_price": 75.0,
+        "gamma": 2.5,
+        "alpha": 0.14,
+        "beta": 0.1,
+        "r_max": 0.25,
+        "fee_rate": 0.05
+      },
+      "utility": {
+        "w_intrinsic": 1.0,
+        "w_intrinsic_post": null,
+        "w_social": 0.8,
+        "w_event": 0.6,
+        "w_scarcity": 0.6,
+        "w_spec": 12.0,
+        "r_roi_max": 0.25,
+        "w_price": 0.35,
+        "resellers_enabled": false
+      },
+      "retention": {
+        "q_ret": 0.5,
+        "w_q": 0.6,
+        "h_min": 0.02,
+        "h_max": 0.25
+      },
+      "lifecycle": {
+        "formation_adoption_threshold": 0.05,
+        "death_new_adoption_rate": 0.002,
+        "death_active_share": 0.02,
+        "death_consecutive_ticks": 10,
+        "post_shock_retention_lags": [
+          10,
+          20
+        ],
+        "post_shock_auc_window": 40
+      }
+    },
+    "H_preference_eqw": {
+      "horizon": 120,
+      "population": {
+        "n_agents": 1000,
+        "aware_init_frac": 0.01,
+        "intrinsic_alpha": 2.0,
+        "intrinsic_beta": 5.0,
+        "social_alpha": 3.0,
+        "social_beta": 4.0,
+        "scarcity_alpha": 2.0,
+        "scarcity_beta": 6.0,
+        "speculation_alpha": 1.0,
+        "speculation_beta": 10.0,
+        "budget_low": 50.0,
+        "budget_high": 500.0,
+        "threshold_mean": 0.5,
+        "threshold_std": 0.15,
+        "threshold_min": 0.15,
+        "threshold_max": 0.9,
+        "roi_threshold": 0.03,
+        "lambda_trend": 1.0,
+        "hold_threshold": 0.0,
+        "spec_inventory_cap": 3
+      },
+      "network": {
+        "k_neighbors": 10,
+        "rewire_prob": 0.1
+      },
+      "diffusion": {
+        "g_local": 0.6,
+        "g_media": 0.4,
+        "media_enabled": true,
+        "p0_discovery": 0.005,
+        "a_exposure": 0.35,
+        "a_celebrity": 0.3
+      },
+      "shock": {
+        "enabled": true,
+        "start_tick": 10,
+        "duration": 20,
+        "strength": 0.3,
+        "decay_rate": 0.1
+      },
+      "supply": {
+        "s_ref": 700,
+        "s_init": 700,
+        "restock_schedule": [],
+        "primary_cap": null
+      },
+      "pricing": {
+        "base_price": 100.0,
+        "f_min": 0.5,
+        "q_value": 0.5,
+        "initial_price": 75.0,
+        "gamma": 2.5,
+        "alpha": 0.14,
+        "beta": 0.1,
+        "r_max": 0.25,
+        "fee_rate": 0.05
+      },
+      "utility": {
+        "w_intrinsic": 1.6,
+        "w_intrinsic_post": 1.3,
+        "w_social": 0.8,
+        "w_event": 0.6,
+        "w_scarcity": 0.6,
+        "w_spec": 12.0,
+        "r_roi_max": 0.25,
+        "w_price": 0.35,
+        "resellers_enabled": false
+      },
+      "retention": {
+        "q_ret": 0.5,
+        "w_q": 0.6,
+        "h_min": 0.02,
+        "h_max": 0.25
+      },
+      "lifecycle": {
+        "formation_adoption_threshold": 0.05,
+        "death_new_adoption_rate": 0.002,
+        "death_active_share": 0.02,
+        "death_consecutive_ticks": 10,
+        "post_shock_retention_lags": [
+          10,
+          20
+        ],
+        "post_shock_auc_window": 40
+      }
+    },
+    "H_shock_eqw": {
+      "horizon": 120,
+      "population": {
+        "n_agents": 1000,
+        "aware_init_frac": 0.01,
+        "intrinsic_alpha": 2.0,
+        "intrinsic_beta": 5.0,
+        "social_alpha": 3.0,
+        "social_beta": 4.0,
+        "scarcity_alpha": 2.0,
+        "scarcity_beta": 6.0,
+        "speculation_alpha": 1.0,
+        "speculation_beta": 10.0,
+        "budget_low": 50.0,
+        "budget_high": 500.0,
+        "threshold_mean": 0.5,
+        "threshold_std": 0.15,
+        "threshold_min": 0.15,
+        "threshold_max": 0.9,
+        "roi_threshold": 0.03,
+        "lambda_trend": 1.0,
+        "hold_threshold": 0.0,
+        "spec_inventory_cap": 3
+      },
+      "network": {
+        "k_neighbors": 10,
+        "rewire_prob": 0.1
+      },
+      "diffusion": {
+        "g_local": 0.6,
+        "g_media": 0.4,
+        "media_enabled": true,
+        "p0_discovery": 0.005,
+        "a_exposure": 0.35,
+        "a_celebrity": 0.3
+      },
+      "shock": {
+        "enabled": true,
+        "start_tick": 10,
+        "duration": 20,
+        "strength": 0.75,
+        "decay_rate": 0.1
+      },
+      "supply": {
+        "s_ref": 700,
+        "s_init": 700,
+        "restock_schedule": [],
+        "primary_cap": null
+      },
+      "pricing": {
+        "base_price": 100.0,
+        "f_min": 0.5,
+        "q_value": 0.5,
+        "initial_price": 75.0,
+        "gamma": 2.5,
+        "alpha": 0.14,
+        "beta": 0.1,
+        "r_max": 0.25,
+        "fee_rate": 0.05
+      },
+      "utility": {
+        "w_intrinsic": 1.0,
+        "w_intrinsic_post": 1.3,
+        "w_social": 0.8,
+        "w_event": 0.6,
+        "w_scarcity": 0.6,
+        "w_spec": 12.0,
+        "r_roi_max": 0.25,
+        "w_price": 0.35,
+        "resellers_enabled": false
+      },
+      "retention": {
+        "q_ret": 0.5,
+        "w_q": 0.6,
+        "h_min": 0.02,
+        "h_max": 0.25
+      },
+      "lifecycle": {
+        "formation_adoption_threshold": 0.05,
+        "death_new_adoption_rate": 0.002,
+        "death_active_share": 0.02,
+        "death_consecutive_ticks": 10,
+        "post_shock_retention_lags": [
+          10,
+          20
+        ],
+        "post_shock_auc_window": 40
+      }
+    }
+  },
+  "cluster_2_diagnostic": {
+    "w_spec": 30.0,
+    "schedules": [
+      "one_shot",
+      "multi_wave"
+    ],
+    "one_shot_configs": {
+      "normal_reseller_off": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 250,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "normal_reseller_on": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 250,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": true
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "low_reseller_off": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 75,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": false
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      },
+      "low_reseller_on": {
+        "horizon": 120,
+        "population": {
+          "n_agents": 1000,
+          "aware_init_frac": 0.01,
+          "intrinsic_alpha": 2.0,
+          "intrinsic_beta": 5.0,
+          "social_alpha": 3.0,
+          "social_beta": 4.0,
+          "scarcity_alpha": 2.0,
+          "scarcity_beta": 6.0,
+          "speculation_alpha": 1.0,
+          "speculation_beta": 10.0,
+          "budget_low": 50.0,
+          "budget_high": 500.0,
+          "threshold_mean": 0.5,
+          "threshold_std": 0.15,
+          "threshold_min": 0.15,
+          "threshold_max": 0.9,
+          "roi_threshold": 0.03,
+          "lambda_trend": 1.0,
+          "hold_threshold": 0.0,
+          "spec_inventory_cap": 3
+        },
+        "network": {
+          "k_neighbors": 10,
+          "rewire_prob": 0.1
+        },
+        "diffusion": {
+          "g_local": 0.6,
+          "g_media": 0.4,
+          "media_enabled": true,
+          "p0_discovery": 0.005,
+          "a_exposure": 0.35,
+          "a_celebrity": 0.3
+        },
+        "shock": {
+          "enabled": true,
+          "start_tick": 10,
+          "duration": 20,
+          "strength": 0.8,
+          "decay_rate": 0.1
+        },
+        "supply": {
+          "s_ref": 250,
+          "s_init": 75,
+          "restock_schedule": [],
+          "primary_cap": null
+        },
+        "pricing": {
+          "base_price": 100.0,
+          "f_min": 0.5,
+          "q_value": 0.5,
+          "initial_price": 75.0,
+          "gamma": 2.5,
+          "alpha": 0.14,
+          "beta": 0.1,
+          "r_max": 0.25,
+          "fee_rate": 0.05
+        },
+        "utility": {
+          "w_intrinsic": 1.0,
+          "w_intrinsic_post": null,
+          "w_social": 0.8,
+          "w_event": 0.6,
+          "w_scarcity": 0.6,
+          "w_spec": 30.0,
+          "r_roi_max": 0.25,
+          "w_price": 0.35,
+          "resellers_enabled": true
+        },
+        "retention": {
+          "q_ret": 0.5,
+          "w_q": 0.6,
+          "h_min": 0.02,
+          "h_max": 0.25
+        },
+        "lifecycle": {
+          "formation_adoption_threshold": 0.05,
+          "death_new_adoption_rate": 0.002,
+          "death_active_share": 0.02,
+          "death_consecutive_ticks": 10,
+          "post_shock_retention_lags": [
+            10,
+            20
+          ],
+          "post_shock_auc_window": 40
+        }
+      }
+    }
+  },
+  "experiment_i": {
+    "axes": {
+      "budget": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "w_price": [
+        0.0,
+        0.175,
+        0.35,
+        0.7,
+        1.05
+      ]
+    },
+    "baseline": {
+      "budget": 1.0,
+      "w_price": 0.35
+    },
+    "baseline_reused_in_both_axes": true,
+    "reported_runs": 1200,
+    "distinct_simulated_runs": 1080,
+    "base_config": "cluster_2"
+  },
+  "figures": {
+    "clusters_1_to_3": "Illustration from seed 0; summary CSVs use all 50 seeds.",
+    "experiment_i": "Pointwise group median and interquartile range, with the observed frequency for breakpoint."
+  }
+}

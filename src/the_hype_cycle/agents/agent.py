@@ -77,7 +77,7 @@ class TradeRecord:
     tick: int
     unit_id: int
     buyer_id: int
-    seller_id: int | None  # None for primary trades.
+    seller_id: int | None  # None for primary market
     source: SupplySource
     purpose: Purpose
     price: float

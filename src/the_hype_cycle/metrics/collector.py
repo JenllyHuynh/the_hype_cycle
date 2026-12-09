@@ -38,6 +38,7 @@ class TickMetrics:
     fair_value: float
     demand_pressure: float
     scarcity_open: float
+    spec_held_open: int | None = None
 
 
 @dataclass(slots=True)
@@ -64,3 +65,5 @@ class RunResult:
     cohort_size: int = 0
     cohort_active: list[int] = field(default_factory=list)
     active_ticks_pre: list[int] = field(default_factory=list)  # Count opening activity before t_e.
+    new_adopter_active: list[int] = field(default_factory=list)
+    cohort_ids: set[int] | None = None
