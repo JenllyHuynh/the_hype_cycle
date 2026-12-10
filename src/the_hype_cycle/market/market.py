@@ -77,7 +77,7 @@ class Market:
         agents: list[AgentState],
         rng: BlockRNG,
     ) -> list[TradeRecord]:
-        # Fill shuffled bids from secondary FIFO listings before primary stock
+        # Fill shuffled bids using the configured source priority and FIFO listings.
         if not bids or self.listed_units == 0:
             return []
 
@@ -96,7 +96,7 @@ class Market:
             if buyer.cash < quote:
                 continue
 
-            if self.secondary_listings:
+            if self.secondary_listings and (self.supply_cfg.secondary_first or not self.primary_unit_ids):
                 lot = self.secondary_listings.pop(0)
                 seller = agents[lot.owner_id]
                 seller.spec_listed.remove(lot)
