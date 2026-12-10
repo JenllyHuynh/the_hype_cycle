@@ -65,6 +65,7 @@ class SupplyConfig:
     # An empty schedule releases all s_init units at tick 0.
     restock_schedule: tuple[tuple[int, int], ...] = ()
     primary_cap: int | None = None
+    secondary_first: bool = True
 
     @classmethod
     def multi_wave(

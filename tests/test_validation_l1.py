@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 from conftest import make_agent, make_tiny_config
 
@@ -107,6 +108,27 @@ def test_4_secondary_fill_accounting_and_no_same_tick_resale() -> None:
     assert math.isclose(engine.market.fee_revenue, 5.0, rel_tol=1e-12)
     assert len(buyer.spec_held) == 1 and len(buyer.spec_listed) == 0
     assert buyer.spec_held[0].acquired_tick == 0
+
+
+def test_market_can_prioritize_primary_and_fall_back_to_secondary() -> None:
+    cfg = make_tiny_config(s_init=1, resellers_enabled=False)
+    for secondary_first, expected_sources in (
+        (True, ["secondary", "primary"]),
+        (False, ["primary", "secondary"]),
+    ):
+        case = cfg.with_updates(supply=replace(cfg.supply, secondary_first=secondary_first))
+        seller = make_agent(0)
+        lot = InventoryLot(unit_id=77, owner_id=0, cost_basis=60.0, acquired_tick=-1)
+        seller.spec_listed.append(lot)
+        buyers = [make_agent(i, intrinsic=0.95, threshold=0.3) for i in (1, 2)]
+        engine = SimulationEngine(case, agents=[seller, *buyers], neighbors=[(), (), ()])
+        engine.market.add_listing(lot, tick=0)
+
+        _, trades = engine.step(0)
+
+        assert [trade.source for trade in trades] == expected_sources
+        assert engine.market.listed_units == 0
+        assert math.isclose(engine.market.fee_revenue, case.pricing.initial_price * case.pricing.fee_rate)
 
 
 def test_5_quality_bounds_and_split() -> None:
