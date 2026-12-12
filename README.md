@@ -5,7 +5,7 @@
 
 > **Preprint:** *The Hype Cycle: Agent-Based Simulation of FOMO, Trend Diffusion, and Speculative Resale* — Kim-Hue Huynh (2026).
 >
-> Zenodo DOI: [10.5281/zenodo.25110098](https://doi.org/10.5281/zenodo.25110098) (reserved until the record is published).
+> Zenodo DOI: [10.5281/zenodo.25110098](https://doi.org/10.5281/zenodo.25110098)
 >
 > Vietnamese version: [README.vi.md](README.vi.md)
 
