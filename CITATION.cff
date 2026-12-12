@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Use the software metadata to cite the simulation code and preferred-citation to cite the preprint."
+type: software
+title: "The Hype Cycle: Agent-Based Simulation of FOMO, Trend Diffusion, and Speculative Resale"
+version: "0.1.0"
+authors:
+  - family-names: Huynh
+    given-names: Kim-Hue
+    email: huehk.dev@proton.me
+    city: Can Tho
+    country: VN
+repository-code: "https://github.com/JenllyHuynh/the_hype_cycle"
+url: "https://github.com/JenllyHuynh/the_hype_cycle"
+license: MIT
+keywords:
+  - agent-based modeling
+  - trend diffusion
+  - fear of missing out
+  - speculative resale
+  - scarcity
+  - social influence
+  - computational social science
+abstract: >-
+  An agent-based simulation framework modeling consumer trend diffusion,
+  temporary celebrity shocks, social-media amplification, quality-dependent
+  post-purchase retention, and speculative secondary resale markets, with a
+  decision-level counterfactual separating FOMO dependence from buying purpose.
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The Hype Cycle: Agent-Based Simulation of FOMO, Trend Diffusion, and Speculative Resale"
+  authors:
+    - family-names: Huynh
+      given-names: Kim-Hue
+  year: 2026
+  doi: "10.5281/zenodo.25110098"
+  url: "https://doi.org/10.5281/zenodo.25110098"
